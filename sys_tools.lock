@@ -1,0 +1,8 @@
+# The server's system tools, installed on server_hosting_scripts' base0
+# (ubuntu:24.04) when the image is built. Syntax: the product config's.
+#   ffmpeg             video conversion, with the libwebp_anim encoder
+#   poppler-utils      pdftoppm, for PDF uploads
+#   postgresql-client  pg_isready and psql, used by the deploy's entrypoint
+#   magick             ImageMagick 7 (Ubuntu ships only 6); scripts/media_convert.sh
+sys_tools = ffmpeg poppler-utils postgresql-client
+appimage.magick = https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-23/ImageMagick-7.1.2-23-gcc-x86_64.AppImage sha256:394276441870822786a8bb0ef8ec56db744567d2662ba5c1e1404e2ad969a28b

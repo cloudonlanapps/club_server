@@ -71,6 +71,7 @@ from .routers import (  # noqa: E402 — directories created at import time, bef
     evaluation_media_router,
 )
 from .worker import start_worker, stop_worker  # noqa: E402 — see above
+from .sys_tools import check_sys_tools  # noqa: E402 — see above
 
 
 UPLOAD_DIR = Path(settings.upload_dir).resolve()
@@ -82,6 +83,8 @@ async def lifespan(app: FastAPI):
     """Application lifespan context manager."""
     # Startup
     print(f"Starting Club Server in {settings.environment} mode")
+    # Without its upload tools the server must not serve /health (#159).
+    check_sys_tools()
     await start_worker()
     yield
     # Shutdown
