@@ -32,8 +32,8 @@ configuration below, run the four commands.
 ./start_db.sh --db-port 5437 --data-dir ~/.local/share/club_server/dev
 # export the Configuration section, then:
 uv sync --frozen
-uv run --frozen alembic upgrade head
-uv run --frozen club_bootstrap devboot          # creates the sudo super-admin
+uv run --frozen club_server_migrate
+BOOTSTRAP_PASSWORD=devboot uv run --frozen club_server_bootstrap   # creates the sudo super-admin
 uv run --frozen uvicorn club_server.main:app --host 0.0.0.0 --port 8101
 ```
 

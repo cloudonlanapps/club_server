@@ -30,7 +30,8 @@ dependencies = [
 ]
 
 [project.scripts]
-club_bootstrap = "club_server.bootstrap:main"
+club_server_migrate = "club_server.migrate:main"
+club_server_bootstrap = "club_server.bootstrap:main"
 club_email_test = "club_server.mailer.cli:main"
 
 [dependency-groups]
