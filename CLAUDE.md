@@ -45,7 +45,8 @@ The application follows a layered architecture: **Routers → Services → DB Mo
 - `db/engine.py` — Async engine + session factory
 - `db/base.py` — Declarative base for all models
 - `worker.py` — Background worker (started/stopped via app lifespan)
-- `bootstrap.py` — CLI script (`club_bootstrap`) to create the initial super admin user
+- `bootstrap.py` — CLI script (`club_server_bootstrap`, no arguments: `BOOTSTRAP_PASSWORD`) to create the initial super admin user
+- `migrate.py` — CLI script (`club_server_migrate`): `alembic upgrade head`, run by the deploy before bootstrap
 
 ### Key domain entities
 
